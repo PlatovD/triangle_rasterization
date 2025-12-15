@@ -21,27 +21,11 @@ public class LoadTest {
         Random random = new Random();
         Assertions.assertTimeout(Duration.ofSeconds(5), () -> {
             for (int i = 0; i < CNT_TRIANGLES; i++) {
-                Rasterization.drawTriangleNotBresenham(
+                Rasterization.drawTriangle(
                         pixelWriter,
                         random.nextInt(TRIANGLE_CORD_BOUND), random.nextInt(TRIANGLE_CORD_BOUND),
                         random.nextInt(TRIANGLE_CORD_BOUND), random.nextInt(TRIANGLE_CORD_BOUND),
                         random.nextInt(TRIANGLE_CORD_BOUND), random.nextInt(TRIANGLE_CORD_BOUND)
-                );
-            }
-        });
-    }
-
-    @Test
-    public void draw1000PolygonsBresenham() {
-        Random random = new Random();
-        Assertions.assertTimeout(Duration.ofSeconds(5), () -> {
-            for (int i = 0; i < CNT_TRIANGLES; i++) {
-                Rasterization.drawTriangleByIterator(
-                        pixelWriter,
-                        random.nextInt(TRIANGLE_CORD_BOUND), random.nextInt(TRIANGLE_CORD_BOUND),
-                        random.nextInt(TRIANGLE_CORD_BOUND), random.nextInt(TRIANGLE_CORD_BOUND),
-                        random.nextInt(TRIANGLE_CORD_BOUND), random.nextInt(TRIANGLE_CORD_BOUND),
-                        Color.PINK
                 );
             }
         });

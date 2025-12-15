@@ -54,24 +54,22 @@ public class Triangle {
         Point pointA = points.get(0);
         Point pointB = points.get(1);
         Point pointC = points.get(2);
-        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointA.getX(), pointA.getY(), pointB.getX(), pointB.getY());
-        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointB.getX(), pointB.getY(), pointC.getX(), pointC.getY());
-        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointA.getX(), pointA.getY(), pointC.getX(), pointC.getY());
-//        Rasterization.drawInterpolatedTriangleByIterator(
-//                gc.getPixelWriter(),
-//                pointA.getX(), pointA.getY(),
-//                pointB.getX(), pointB.getY(),
-//                pointC.getX(), pointC.getY(),
-//                colorProvider.getVertexColor(0),
-//                colorProvider.getVertexColor(1),
-//                colorProvider.getVertexColor(2)
-//        );
-        Rasterization.drawTriangleBresenham(
+//        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointA.getX(), pointA.getY(), pointB.getX(), pointB.getY());
+//        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointB.getX(), pointB.getY(), pointC.getX(), pointC.getY());
+//        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointA.getX(), pointA.getY(), pointC.getX(), pointC.getY());
+
+        Rasterization.drawTriangleBresenhamByIterator(
                 gc.getPixelWriter(),
                 pointA.getX(), pointA.getY(),
                 pointB.getX(), pointB.getY(),
                 pointC.getX(), pointC.getY()
         );
+//        Rasterization.drawTriangleBresenham(
+//                gc.getPixelWriter(),
+//                pointA.getX(), pointA.getY(),
+//                pointB.getX(), pointB.getY(),
+//                pointC.getX(), pointC.getY()
+//        );
     }
 
     public int pointCnt() {

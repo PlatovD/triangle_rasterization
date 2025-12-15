@@ -1,6 +1,5 @@
 package com.cgvsu.rasterizationfxapp;
 
-import com.cgvsu.rasterization.Rasterization;
 import com.cgvsu.util.Point;
 import com.cgvsu.util.Triangle;
 import com.cgvsu.util.TriangleColorProvider;
@@ -73,6 +72,7 @@ public class RasterizationController {
     @FXML
     private void handleMouseMove(MouseEvent mouseEvent) {
 //        canvas.getGraphicsContext2D().clearRect(0, 0, 1000, 1000);
+//        Rasterization.drawLineBresenham(canvas.getGraphicsContext2D().getPixelWriter(), 300, 300, (int) mouseEvent.getX(), (int) mouseEvent.getY());
         if (activeTriangle == null) return;
         canvas.getGraphicsContext2D().clearRect(0, 0, 1000, 1000);
         activeTriangle.setPointByIndex(activePointIndex, new Point((int) mouseEvent.getX(), (int) mouseEvent.getY()));
