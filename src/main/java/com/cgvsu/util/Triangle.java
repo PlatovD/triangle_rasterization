@@ -58,7 +58,13 @@ public class Triangle {
 //        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointB.getX(), pointB.getY(), pointC.getX(), pointC.getY());
 //        Rasterization.drawLineBresenham(gc.getPixelWriter(), pointA.getX(), pointA.getY(), pointC.getX(), pointC.getY());
 
-        Rasterization.drawTriangleBresenhamByIterator(
+//        Rasterization.drawTriangleBresenhamByIterator(
+//                gc.getPixelWriter(),
+//                pointA.getX(), pointA.getY(),
+//                pointB.getX(), pointB.getY(),
+//                pointC.getX(), pointC.getY()
+//        );
+        Rasterization.drawTriangle(
                 gc.getPixelWriter(),
                 pointA.getX(), pointA.getY(),
                 pointB.getX(), pointB.getY(),

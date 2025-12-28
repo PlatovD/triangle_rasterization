@@ -9,6 +9,116 @@ import static java.lang.Math.*;
 import static java.lang.Math.abs;
 
 public class Rasterization {
+    public static void drawTriangle(PixelWriter pw, int x0, int y0, int x1, int y1, int x2, int y2) {
+        int tmp;
+        if (y0 > y1) {
+            tmp = y1;
+            y1 = y0;
+            y0 = tmp;
+
+            tmp = x1;
+            x1 = x0;
+            x0 = tmp;
+        }
+        if (y1 > y2) {
+            tmp = y2;
+            y2 = y1;
+            y1 = tmp;
+
+            tmp = x2;
+            x2 = x1;
+            x1 = tmp;
+        }
+        if (y0 > y1) {
+            tmp = y1;
+            y1 = y0;
+            y0 = tmp;
+
+            tmp = x1;
+            x1 = x0;
+            x0 = tmp;
+        }
+
+        int minX = min(x0, min(x1, x2));
+        int maxX = max(x0, max(x1, x2));
+        if (y0 == y1 && y1 == y2) {
+            for (int x = minX; x <= max(x0, max(x1, x2)); x++) {
+                pw.setColor(x, y0, Color.BLACK);
+            }
+        }
+
+        double dxEvenlyDistributedLong = y2 - y0 != 0 ? (double) (x2 - x0) / (y2 - y0) : 0;
+        double dxEvenlyDistributedShort1 = y1 - y0 != 0 ? (double) (x1 - x0) / (y1 - y0) : 0;
+        double dxEvenlyDistributedShort2 = y2 - y1 != 0 ? (double) (x2 - x1) / (y2 - y1) : 0;
+        double longSide = x0;
+        double shortSide = x0;
+        double nextLongSide = longSide;
+        double nextShortSide = shortSide;
+        for (int y = y0; y <= y1; y++) {
+            nextLongSide = longSide + dxEvenlyDistributedLong;
+            nextShortSide = shortSide + dxEvenlyDistributedShort1;
+
+            int xStart = (int) Math.floor(min(shortSide, longSide));
+            int xEnd = (int) Math.ceil(max(shortSide, longSide));
+            if (y != y1) {
+                if (longSide > shortSide) {
+                    if (longSide + 1 < nextLongSide && longSide + 1 < nextShortSide) {
+                        xEnd = (int) Math.floor(min(nextLongSide, nextShortSide));
+                    } else if (shortSide - 1 > nextLongSide && shortSide - 1 > nextShortSide) {
+                        xStart = (int) Math.ceil(max(nextLongSide, nextShortSide));
+                    }
+                } else {
+                    if (shortSide + 1 < nextLongSide && shortSide + 1 < nextShortSide) {
+                        xEnd = (int) Math.floor(min(nextLongSide, nextShortSide));
+                    } else if (longSide - 1 > nextLongSide && longSide - 1 > nextShortSide) {
+                        xStart = (int) Math.ceil(max(nextLongSide, nextShortSide));
+                    }
+                }
+            }
+            xStart = max(xStart, minX);
+            xEnd = min(xEnd, maxX);
+            for (int x = xStart; x <= xEnd; x++) {
+                pw.setColor(x, y, Color.BLACK);
+            }
+
+            longSide = nextLongSide;
+            shortSide = nextShortSide;
+        }
+        shortSide = x1;
+        longSide -= dxEvenlyDistributedLong;
+        for (int y = y1; y <= y2; y++) {
+            nextLongSide = longSide + dxEvenlyDistributedLong;
+            nextShortSide = shortSide + dxEvenlyDistributedShort2;
+
+            int xStart = (int) Math.floor(min(shortSide, longSide));
+            int xEnd = (int) Math.ceil(max(shortSide, longSide));
+
+            if (y != y2) {
+                if (longSide > shortSide) {
+                    if (longSide + 1 < nextLongSide && longSide + 1 < nextShortSide) {
+                        xEnd = (int) Math.floor(min(nextLongSide, nextShortSide));
+                    } else if (shortSide - 1 > nextLongSide && shortSide - 1 > nextShortSide) {
+                        xStart = (int) Math.ceil(max(nextLongSide, nextShortSide));
+                    }
+                } else {
+                    if (shortSide + 1 < nextLongSide && shortSide + 1 < nextShortSide) {
+                        xEnd = (int) Math.floor(min(nextLongSide, nextShortSide));
+                    } else if (longSide - 1 > nextLongSide && longSide - 1 > nextShortSide) {
+                        xStart = (int) Math.ceil(max(nextLongSide, nextShortSide));
+                    }
+                }
+            }
+            xStart = max(xStart, minX);
+            xEnd = min(xEnd, maxX);
+            for (int x = xStart; x <= xEnd; x++) {
+                pw.setColor(x, y, Color.BLACK);
+            }
+
+            longSide = nextLongSide;
+            shortSide = nextShortSide;
+        }
+    }
+
     public static Map<Integer, List<Integer>> myBresenhamOneY(int x0, int y0, int x1, int y1) {
         Map<Integer, List<Integer>> points = new HashMap<>();
         int dx = abs(x0 - x1);
@@ -601,70 +711,5 @@ public class Rasterization {
                 color1.getBlue() * a + color2.getBlue() * b + color3.getBlue() * c,
                 1);
 
-    }
-
-    /**
-     * Метод растеризации треугольника через нахождение границ при помощи линейной интерполяции. Использует
-     * операции с плавающей точкой.
-     */
-    public static void drawTriangle(
-            final PixelWriter pixelWriter,
-            int x0, int y0,
-            int x1, int y1,
-            int x2, int y2
-
-    ) {
-        int tmp;
-        if (y0 > y1) {
-            tmp = y1;
-            y1 = y0;
-            y0 = tmp;
-
-            tmp = x1;
-            x1 = x0;
-            x0 = tmp;
-        }
-        if (y1 > y2) {
-            tmp = y2;
-            y2 = y1;
-            y1 = tmp;
-
-            tmp = x2;
-            x2 = x1;
-            x1 = tmp;
-        }
-        if (y0 > y1) {
-            tmp = y1;
-            y1 = y0;
-            y0 = tmp;
-
-            tmp = x1;
-            x1 = x0;
-            x0 = tmp;
-        }
-
-        int[] x01 = interpolate(x0, y0, x1, y1);
-        int[] x12 = interpolate(x1, y1, x2, y2);
-        int[] x02 = interpolate(x0, y0, x2, y2);
-        int[] x012 = new int[x01.length + x12.length - 1];
-        System.arraycopy(x01, 0, x012, 0, x01.length - 1);
-        System.arraycopy(x12, 0, x012, x01.length - 1, x12.length);
-
-        int m = x02.length / 2;
-        int[] xLeft;
-        int[] xRight;
-        if (x02[m] < x012[m]) {
-            xLeft = x02;
-            xRight = x012;
-        } else {
-            xLeft = x012;
-            xRight = x02;
-        }
-
-        for (int y = y0; y <= y2; y++) {
-            for (int x = xLeft[y - y0]; x <= xRight[y - y0]; x++) {
-                pixelWriter.setColor(x, y, Color.RED);
-            }
-        }
     }
 }
